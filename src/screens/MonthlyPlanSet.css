@@ -1,0 +1,135 @@
+.plan {
+  display: flex;
+  flex-direction: column;
+}
+
+.plan__eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+.plan__page-title {
+  margin-top: 24px;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--color-purple);
+}
+
+.plan__card {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--color-surface);
+  border-radius: 22px;
+  box-shadow: 0 2px 8px 0 rgba(36, 27, 53, 0.08);
+  animation: plan-in 0.35s ease-out both;
+}
+
+.plan__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  background: #ede8fd;
+  border: 2px solid var(--color-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: plan-ring 0.6s 0.15s ease-in-out both;
+}
+
+.plan__title {
+  margin-top: 24px;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--color-text-strong);
+}
+
+.plan__body {
+  margin-top: 16px;
+  max-width: 304px;
+  font-size: 15px;
+  color: var(--color-title);
+}
+
+.plan__divider {
+  width: 100%;
+  height: 1px;
+  margin-top: 24px;
+}
+
+.plan__goal {
+  margin: 21px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.plan__goal dt {
+  font-size: 13px;
+  color: #2a2733;
+}
+
+.plan__goal dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #7e4f19;
+}
+
+.plan__notice {
+  margin-top: 17px;
+  min-height: 83px;
+  padding: 16px;
+  border-radius: 22px;
+  background: #f6f5fa;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.plan__notice img {
+  flex-shrink: 0;
+}
+
+.plan__notice p {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #2d2a37;
+}
+
+.plan__done {
+  margin-top: 16px;
+  background: var(--color-purple);
+  color: #fffefe;
+  filter: drop-shadow(0 2px 4px rgba(36, 27, 53, 0.25));
+}
+
+.plan__done:hover {
+  background: #7059ad;
+}
+
+.plan__summary {
+  margin-top: 16px;
+}
+
+@keyframes plan-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes plan-ring {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-12deg); }
+  40% { transform: rotate(10deg); }
+  60% { transform: rotate(-6deg); }
+  80% { transform: rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan__card,
+  .plan__icon {
+    animation: none;
+  }
+}

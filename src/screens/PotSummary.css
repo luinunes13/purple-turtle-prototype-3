@@ -1,0 +1,142 @@
+.pot-sum {
+  display: flex;
+  flex-direction: column;
+}
+
+.pot-sum__eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+.pot-sum__title {
+  margin-top: 16px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--color-purple);
+}
+
+.pot-sum__intro {
+  margin-top: 12px;
+  max-width: 352px;
+  font-size: 13px;
+  text-align: justify;
+  color: var(--color-title);
+}
+
+.pot-sum__card {
+  margin-top: 24px;
+  padding: 15px 15px 17px; /* 16 / 18px incl. border */
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  box-shadow: 0 2px 8px 0 rgba(36, 27, 53, 0.08);
+}
+
+.pot-sum__card--activity {
+  padding-bottom: 0; /* the last row's own 11px + border = 12px, as in Figma */
+  background: #f7f5fc;
+}
+
+.pot-sum__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #423e4f;
+}
+
+.pot-sum__balance {
+  margin-top: 8px;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-purple);
+}
+
+.pot-sum__divider {
+  display: block;
+  width: 100%;
+  height: 1px;
+}
+
+.pot-sum__balance + .pot-sum__divider {
+  margin-top: 17px;
+}
+
+.pot-sum__rows {
+  margin: 0;
+}
+
+.pot-sum__row {
+  padding: 13px 0 10px; /* 43px from divider to divider, as in Figma */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pot-sum__row dt {
+  font-size: 13px;
+  color: #423e4f;
+}
+
+.pot-sum__row dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text-strong);
+}
+
+.pot-sum__row--total dt {
+  font-weight: 700;
+}
+
+.pot-sum__row--goal dt {
+  color: var(--color-title);
+}
+
+.pot-sum__row--paid dt {
+  font-weight: 500;
+}
+
+.pot-sum__row--allowance dd {
+  color: #4a32ce;
+}
+
+/* Activity */
+.pot-sum__activity {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pot-sum__item {
+  padding: 12px 0 11px; /* 41px from row to row, as in Figma */
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: #474745;
+}
+
+.pot-sum__activity li:first-child .pot-sum__item {
+  padding-top: 16px;
+}
+
+.pot-sum__row--total {
+  padding: 15px 0 11px;
+}
+
+.pot-sum__item .is-in {
+  font-size: 14px;
+  font-weight: 700;
+  color: #4a32ce;
+}
+
+.pot-sum__item .is-out {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5e2d10;
+}
+
+.pot-sum__back {
+  margin-top: 16px;
+}

@@ -1,0 +1,39 @@
+/* Icons sit at y = 51 in the 92px Figma bar: on an iPhone the top inset (~47px)
+   + 4px puts them there; elsewhere a 20px top padding is used. */
+.top-bar {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 20;
+  padding: max(calc(env(safe-area-inset-top) + 4px), 20px) var(--space-page) 17px;
+  background: var(--color-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-bar__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.top-bar__icon {
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.top-bar__icon--help {
+  width: 24px;
+}
+
+.top-bar__icon:hover {
+  opacity: 0.8;
+}
+
+.top-bar__icon:focus-visible {
+  outline-color: var(--color-on-header);
+}

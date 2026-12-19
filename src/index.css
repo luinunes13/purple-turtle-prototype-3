@@ -1,0 +1,169 @@
+/* Design tokens taken from the Figma file "Luisa-Nunes_High-Fidelity" */
+:root {
+  --color-bg: #eceaf5;
+  --color-header: #211b30;
+  --color-on-header: #eceaf5;
+  --color-surface: #ffffff;
+  --color-border: #d9cffb;
+  --color-divider: #5c3afb;
+
+  --color-primary: #4f3dcc;
+  --color-primary-strong: #4c38e8;
+  --color-purple: #654e9f;
+  --color-purple-soft: #ded8f7;
+  --color-title: #392c5a;
+  --color-heading-accent: #4f3d7d;
+
+  --color-text-strongest: #15121f;
+  --color-text-strong: #211b30;
+  --color-text: #444153;
+  --color-text-label: #59556b;
+  --color-text-muted: #5c5770;
+  --color-text-legend: #272727;
+
+  --color-badge-bg: #fbf3ea;
+  --color-badge-text: #894218;
+
+  --color-nav-active: #ddd8f2;
+
+  --radius-card: 22px;
+  --radius-nav: 10px;
+  --space-page: 16px;
+
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font);
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-strong);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Buttons (5, 3a) */
+.btn {
+  width: 100%;
+  height: 48px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.06);
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+.btn--primary {
+  background: var(--color-purple);
+  color: #fff;
+  filter: drop-shadow(0 2px 4px rgba(36, 27, 53, 0.08));
+}
+
+.btn--secondary {
+  background: var(--color-purple-soft);
+  color: var(--color-purple);
+}
+
+/* Large buttons (Done / Back to Home on 4b, 4c, 6b) */
+.btn-lg {
+  width: 100%;
+  height: 51px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-lg:active {
+  transform: scale(0.99);
+}
+
+.btn-lg--dark {
+  background: #4f3d7d;
+  color: #fffefe;
+  box-shadow: 0 2px 8px 0 rgba(36, 27, 53, 0.1);
+}
+
+.btn-lg--dark:hover {
+  background: #5a478c;
+}
+
+.btn-lg--cream {
+  border-radius: 14px;
+  background: #fdf9f5;
+  color: #935c1d;
+}
+
+.btn-lg--cream:hover {
+  background: #f8efe4;
+}
+
+/* It's an app: scroll with touch, trackpad or wheel, but never show a scrollbar. */
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,121 @@
+/* Covers the whole app frame; blocks taps on the app while the tour is open. */
+.tour {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  animation: tour-in 0.25s ease-out both;
+}
+
+/* The spotlight's huge shadow is the dark overlay (rgba 0,0,0,.55 in Figma);
+   the hole it leaves is the highlighted element. */
+.tour__spotlight {
+  position: absolute;
+  border: 2.5px solid #5b3fd6;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  transition: top 0.3s ease, left 0.3s ease, width 0.3s ease, height 0.3s ease;
+}
+
+.tour__skip {
+  position: absolute;
+  top: max(calc(env(safe-area-inset-top) - 11px), 4px); /* y = 36 in the Figma frame on an iPhone */
+  right: 22px;
+  padding: 2px 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  border-radius: 6px;
+}
+
+.tour__skip:focus-visible {
+  outline-color: #fff;
+}
+
+.tour__card {
+  position: absolute;
+  left: 16px;
+  width: 321px;
+  max-width: calc(100% - 32px);
+  min-height: 150px;
+  padding: 24px 16px 6px 24px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  transition: top 0.3s ease, left 0.3s ease;
+}
+
+.tour__text {
+  max-width: 273px;
+  font-size: 16px;
+  color: #1e1b45;
+}
+
+.tour__footer {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+/* Dots and Back sit on one line, centred 12px into the footer (y = 120 in the card) */
+.tour__progress {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tour__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.tour__back {
+  padding: 2px 4px;
+  margin: 0 -4px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #5b5577;
+}
+
+.tour__back:hover {
+  color: #3e2a99;
+}
+
+.tour__next {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #5b3fd6;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.tour__next:hover {
+  filter: brightness(1.12);
+}
+
+.tour__next:active {
+  transform: scale(0.97);
+}
+
+@keyframes tour-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour,
+  .tour__spotlight,
+  .tour__card {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,361 @@
+.monthly {
+  --purple: var(--color-purple);
+  display: flex;
+  flex-direction: column;
+}
+
+.monthly__eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+.monthly__title {
+  margin-top: 16px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--purple);
+}
+
+.monthly__intro {
+  margin-top: 12px;
+  max-width: 352px;
+  font-size: 13px;
+  color: var(--color-text-strong);
+}
+
+/* Presets */
+.monthly__chips {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.monthly__chip {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--purple);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.monthly__chip:hover {
+  background: rgba(101, 78, 159, 0.1);
+}
+
+.monthly__chip.is-selected {
+  background: var(--purple);
+  color: #f9f9f9;
+  border-radius: 12px;
+}
+
+/* Amount input */
+.monthly__label {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-strong);
+}
+
+.monthly__input {
+  margin-top: 8px;
+  height: 48px;
+  padding: 0 15px;
+  background: var(--color-surface);
+  border: 1px solid var(--purple);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--purple);
+  transition: box-shadow 0.15s ease;
+}
+
+.monthly__input:focus-within {
+  box-shadow: 0 0 0 3px rgba(101, 78, 159, 0.18);
+}
+
+.monthly__input.has-error {
+  border-color: #c4314b;
+}
+
+.monthly__input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--color-text-muted);
+}
+
+.monthly__input input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.monthly__error {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #c4314b;
+}
+
+.monthly__note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--purple);
+}
+
+/* Result card */
+.monthly__result {
+  margin-top: 12px;
+  padding: 15px; /* 16px incl. border */
+  background: var(--color-surface);
+  border: 1px solid var(--color-bg);
+  border-radius: 16px;
+}
+
+.monthly__sooner {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--purple);
+}
+
+.monthly__free {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text-strongest);
+}
+
+.monthly__free span {
+  color: var(--purple);
+}
+
+.monthly__saved {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #b5571f;
+}
+
+.monthly__divider {
+  width: 100%;
+  height: 1px;
+  margin-top: 8px;
+}
+
+.monthly__limit {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--purple);
+}
+
+/* Chart card */
+.monthly__chart {
+  margin-top: 8px;
+  padding: 15px; /* 16px incl. border */
+  background: #faf9ff;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  display: flex;
+  align-items: stretch;
+}
+
+.monthly__chart-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.monthly__chart-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-strongest);
+  white-space: nowrap;
+}
+
+.monthly__bars {
+  margin-top: 20px;
+  padding-left: 4px;
+  display: flex;
+  gap: 48px;
+}
+
+.monthly__bar {
+  margin: 0;
+  width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.monthly__bar figcaption {
+  margin-top: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-strongest);
+  white-space: nowrap;
+}
+
+.monthly__stack {
+  width: 72px;
+  height: 143px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.monthly__interest {
+  height: 95.676px;
+  background: var(--purple);
+  border-radius: 7px 7px 0 0;
+}
+
+.monthly__principal {
+  height: 43.209px;
+  background: #8f7fef;
+  border-radius: 0 0 7px 7px;
+}
+
+/* "With extra" bar: drawn from the design's 72 × 142 bar, heights set from the
+   selected amount and animated between selections. */
+.monthly__with {
+  position: relative;
+  width: 72px;
+  height: 142px;
+}
+
+.monthly__removed,
+.monthly__with-interest,
+.monthly__with-principal {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.monthly__removed {
+  top: 0;
+  border: 1.1px solid #8b86a0;
+  border-radius: 7px 7px 0 0;
+  transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.monthly__arrow {
+  position: absolute;
+  left: 50%;
+  top: -1.1px;
+  bottom: 2px;
+  width: 1.1px;
+  margin-left: -0.55px;
+  background: #8b86a0;
+  transition: opacity 0.2s ease;
+}
+
+.monthly__arrow svg {
+  position: absolute;
+  left: 50%;
+  bottom: -0.6px;
+  transform: translateX(-50%);
+}
+
+.monthly__arrow.is-hidden {
+  opacity: 0;
+}
+
+.monthly__with-interest {
+  bottom: 40px; /* principal 36px + 4px gap */
+  background: var(--purple);
+  transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.monthly__with-principal {
+  bottom: 0;
+  height: 36px;
+  background: #8f7fef;
+  border-radius: 0 0 7px 7px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monthly__removed,
+  .monthly__with-interest {
+    transition: none;
+  }
+}
+
+.monthly__vline {
+  flex-shrink: 0;
+  width: 1px;
+  height: auto;
+  margin: 12px 12px 0;
+}
+
+.monthly__side {
+  flex-shrink: 0;
+  width: 89px;
+  padding-top: 50px;
+}
+
+.monthly__side-note {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--purple);
+}
+
+.monthly__legend {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.monthly__legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* Buttons */
+.monthly__set,
+.monthly__back {
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.monthly__set {
+  margin-top: 12px;
+  background: var(--purple);
+  color: #fff;
+  box-shadow: 0 2px 8px 0 rgba(36, 27, 53, 0.08);
+}
+
+.monthly__back {
+  margin-top: 12px;
+  background: #ded8f8;
+  color: var(--purple);
+}
+
+.monthly__set:hover,
+.monthly__back:hover {
+  filter: brightness(1.06);
+}
+
+.monthly__set:active,
+.monthly__back:active {
+  transform: scale(0.99);
+}

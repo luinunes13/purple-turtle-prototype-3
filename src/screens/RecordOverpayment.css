@@ -1,0 +1,149 @@
+.record {
+  display: flex;
+  flex-direction: column;
+}
+
+.record__eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+.record__title-row {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.record__badge {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 19px;
+  background: #ede8fd;
+  border: 1px solid var(--color-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.record__title {
+  font-size: 22.5px;
+  font-weight: 700;
+  color: var(--color-title);
+}
+
+.record__intro {
+  margin-top: 24px;
+  font-size: 11px;
+  color: var(--color-title);
+}
+
+/* Pot summary card */
+.record__summary {
+  margin: 23px 0 0;
+  padding: 15px; /* 16px incl. border */
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+}
+
+.record__summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 22px;
+}
+
+.record__summary-row dt {
+  font-size: 13px;
+  color: var(--color-text-label);
+}
+
+.record__summary-row dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-strong);
+}
+
+.record__divider {
+  width: 100%;
+  height: 1px;
+  margin: 15px 0;
+}
+
+/* Amount field */
+.record__label {
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-strong);
+}
+
+.record__input {
+  margin-top: 16px;
+  height: 57px;
+  padding: 0 14px;
+  background: var(--color-surface);
+  border: 1px solid #a69acb;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-label);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.record__input:focus-within {
+  border-color: var(--color-purple);
+  box-shadow: 0 0 0 3px rgba(101, 78, 159, 0.18);
+}
+
+.record__input.has-error {
+  border-color: #c4314b;
+}
+
+.record__currency {
+  width: 14px;
+}
+
+.record__input input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--color-text-strong);
+}
+
+.record__input input::placeholder {
+  color: var(--color-text-label);
+  opacity: 1;
+}
+
+.record__error {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #c4314b;
+}
+
+.record__submit {
+  margin-top: 34px;
+  color: var(--color-bg);
+  filter: none;
+}
+
+.record__footnote {
+  margin-top: 16px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #8b86a0;
+}

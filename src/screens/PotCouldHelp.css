@@ -1,0 +1,168 @@
+.pot-help {
+  --purple: var(--color-purple);
+  display: flex;
+  flex-direction: column;
+}
+
+.pot-help__eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+.pot-help__title {
+  margin-top: 16px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--purple);
+}
+
+/* Numbered steps */
+.pot-help__steps {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pot-help__steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--color-text-strong);
+}
+
+.pot-help__steps strong {
+  font-weight: 700;
+}
+
+.pot-help__steps strong.semi {
+  font-weight: 600;
+}
+
+.step-num {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pot-help__note {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--color-text-strong);
+}
+
+/* "1 yr 4 mo sooner" card */
+.pot-help__result {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #e3dbf7;
+  box-shadow: 0 2px 8px 0 rgba(36, 27, 53, 0.08);
+}
+
+.pot-help__sooner {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-title);
+}
+
+.pot-help__saved {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #3e2b80;
+}
+
+/* Payoff timeline */
+.timeline {
+  margin-top: 24px;
+  padding: 15px 15px 16px; /* 16 / 17px incl. border */
+  background: #faf9ff;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+}
+
+.timeline__title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--purple);
+}
+
+.timeline__row {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-strongest);
+}
+
+.timeline__date {
+  color: #47338a;
+}
+
+.timeline__date--pot {
+  color: #6752e9;
+}
+
+.timeline__track {
+  position: relative;
+  margin-top: 11px; /* 12px in Figma; offsets the browser's taller 16px line */
+  height: 29px;
+  border-radius: 16px;
+  background: #47338a;
+  box-shadow: 0 2px 8px 0 rgba(36, 27, 53, 0.08);
+}
+
+.timeline__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 76.3%; /* 251 of 329px in the design */
+  border-radius: 16px;
+  background: #8f7fef;
+  box-shadow: 0 2px 8px 0 rgba(36, 27, 53, 0.08);
+  transform-origin: left center;
+  animation: timeline-grow 0.7s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes timeline-grow {
+  from {
+    transform: scaleX(0.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline__fill {
+    animation: none;
+  }
+}
+
+.timeline__note {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-strongest);
+}
+
+/* Buttons */
+.pot-help__actions {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

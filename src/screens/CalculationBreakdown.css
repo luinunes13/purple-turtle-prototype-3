@@ -1,0 +1,137 @@
+/* This screen uses a lighter page background (#f6f5fa) in Figma */
+.app-shell:has(.calc) {
+  background: #f6f5fa;
+}
+
+.calc {
+  display: flex;
+  flex-direction: column;
+}
+
+.calc__eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+.calc__title {
+  margin-top: 24px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--color-title);
+}
+
+.calc__notice {
+  margin-top: 24px;
+  padding: 16px;
+  min-height: 92px;
+  border-radius: 12px;
+  background: #716b88;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.calc__notice img {
+  flex-shrink: 0;
+}
+
+.calc__notice p {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: left; /* justified in Figma; left-aligned like the 3b notice */
+  color: #f6f5fa;
+}
+
+/* Breakdown card */
+.calc__card {
+  margin: 24px 0 0;
+  padding: 15px; /* 16px incl. border */
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+}
+
+.calc__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.calc__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #423e4f;
+}
+
+.calc__label--first {
+  font-weight: 600;
+  color: var(--color-text-label);
+}
+
+.calc__label--total {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.calc__value {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-strong);
+}
+
+.calc__value--saved {
+  color: #6e0cee;
+}
+
+.calc__desc {
+  margin-top: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-purple);
+}
+
+.calc__desc--plain {
+  color: #404040;
+}
+
+.calc__desc--tight {
+  margin-top: 13px;
+}
+
+.calc__divider {
+  width: 100%;
+  height: 1px;
+  margin: 18px 0 24px;
+}
+
+.calc__divider--1 {
+  margin-top: 40px; /* the description is one line now; the divider stays where Figma has it */
+}
+
+.calc__back {
+  margin: 24px 1px 0 0;
+  height: 51px;
+  border-radius: 16px;
+  background: #4f3d7d;
+  box-shadow: 0 2px 8px 0 rgba(36, 27, 53, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fffefe;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.calc__back:hover {
+  background: #5a478c;
+}
+
+.calc__back:active {
+  transform: scale(0.99);
+}

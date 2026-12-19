@@ -1,0 +1,174 @@
+.faq {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell__main:has(.faq) {
+  padding-top: 24px;
+}
+
+.faq__title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-purple);
+}
+
+.faq__greeting {
+  margin-top: 18px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-purple);
+}
+
+/* Search */
+.faq__search {
+  margin-top: 24px;
+  height: 38px;
+  padding: 0 14px 0 10px;
+  background: #dedaea;
+  border: 1px solid var(--color-purple);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: text;
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.faq__search:focus-within {
+  background: #e6e2f1;
+  box-shadow: 0 0 0 3px rgba(101, 78, 159, 0.18);
+}
+
+.faq__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--color-text-strong);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.faq__search input::placeholder {
+  color: var(--color-purple);
+  opacity: 1;
+}
+
+.faq__search img {
+  flex-shrink: 0;
+}
+
+.faq__intro {
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Accordion */
+.faq__list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  transition: border-color 0.15s ease;
+}
+
+.faq-item.is-open {
+  margin-bottom: 4px; /* open items sit 16px apart in Figma */
+}
+
+.faq-item:hover {
+  border-color: #b9a9f6;
+}
+
+.faq-item__heading {
+  margin: 0;
+}
+
+.faq-item__toggle {
+  width: 100%;
+  min-height: 46px;
+  padding: 15px; /* 16px incl. border */
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-strongest);
+  border-radius: 16px;
+}
+
+.faq-item__toggle span {
+  max-width: 298px;
+}
+
+.faq-item__chevron {
+  flex-shrink: 0;
+  margin: -1px 0; /* 18px icon on a 16px text line, as in Figma */
+  transition: transform 0.2s ease;
+}
+
+.faq-item.is-open .faq-item__chevron {
+  transform: rotate(180deg);
+}
+
+.faq-item.is-open .faq-item__toggle {
+  min-height: 0;
+  padding-bottom: 4px;
+}
+
+.faq-item__panel {
+  padding: 0 15px 15px;
+}
+
+.faq-item__panel p {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.faq__empty {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.faq__back {
+  margin-top: 16px;
+  height: 40px;
+  border-radius: 12px;
+  background: #ded8f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-purple);
+  transition: filter 0.15s ease;
+}
+
+.faq__back:hover {
+  filter: brightness(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item__chevron {
+    transition: none;
+  }
+}

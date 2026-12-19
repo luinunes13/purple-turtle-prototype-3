@@ -1,0 +1,348 @@
+/* Home scrolls under the fixed top bar; the floating tab bar sits on top. */
+.home3 {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  /* No rubber-band bounce; and if a browser still stretches the page, the space
+     that opens above the hero is dark (header colour), below the cards light. */
+  overscroll-behavior-y: none;
+  background: linear-gradient(var(--color-header) 50%, var(--color-bg) 50%);
+}
+
+.home3-body {
+  background: var(--color-bg);
+}
+
+/* Empty space the onboarding tour adds so steps 5 and 6 can scroll their card to the top */
+.home3::after {
+  content: '';
+  display: block;
+  height: var(--tour-extra, 0px);
+  background: var(--color-bg);
+}
+
+/* Dark hero: continues the top bar (dark area ends at y = 250 in Figma) */
+.home3-hero {
+  position: relative;
+  z-index: 2;
+  padding: 20px var(--space-page) 16px;
+  background: var(--color-header);
+  box-shadow: 0 10px 50px 0 rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.home3-hero__hello {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 27px;
+  color: #fff;
+}
+
+.home3-pot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 75px;
+  border-radius: 8px;
+}
+
+.home3-pot__label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  height: 17px;
+  color: var(--color-border);
+}
+
+.home3-pot__value {
+  margin-top: 4px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.home3-pot__sub {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--color-border);
+}
+
+.home3-pot__chevron {
+  position: absolute;
+  right: -1px;
+  top: 20px;
+  transition: transform 0.15s ease;
+}
+
+.home3-pot:hover .home3-pot__chevron {
+  transform: translateX(3px);
+}
+
+/* Quick actions on the white band */
+.home3-actions {
+  position: relative;
+  z-index: 1;
+  padding: 24px 0;
+  background: #fff;
+  display: grid;
+  grid-template-columns: repeat(3, 117px);
+  justify-content: center;
+}
+
+.home3-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+}
+
+.home3-action__circle {
+  position: relative;
+  width: 77px;
+  height: 77px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+.home3-action__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.home3-action__icon {
+  position: relative;
+}
+
+.home3-action:hover .home3-action__circle {
+  transform: translateY(-2px);
+}
+
+.home3-action:active .home3-action__circle {
+  transform: scale(0.96);
+}
+
+.home3-action__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--color-title);
+  white-space: nowrap;
+}
+
+/* Body */
+.home3-body {
+  padding: 24px var(--space-page) calc(104px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.home3-reality__label {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-label);
+}
+
+.home3-reality__title {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-heading-accent);
+}
+
+.home3-reality__text {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.home3-reality__divider {
+  width: 100%;
+  height: 2px;
+  margin-top: 17px;
+}
+
+/* See how your Pot could help */
+.home3-help {
+  display: block;
+  margin-top: 24px;
+  padding: 15px; /* 16px incl. border */
+  background: #f3f1fc;
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.08));
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.home3-help:hover {
+  border-color: #b9a9f6;
+}
+
+.home3-help:active {
+  transform: scale(0.99);
+}
+
+.home3-help__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e1b45;
+}
+
+.home3-help__plain {
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3e2a99;
+}
+
+.home3-help__note {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #5b5577;
+}
+
+.home3-help__divider {
+  width: 100%;
+  height: 2px;
+  margin-top: 16px;
+}
+
+.home3-help__timeline {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.home3-help__timeline img {
+  width: 100%;
+  height: 25px;
+}
+
+.home3-help__with {
+  margin-left: 114px; /* 130px from the card edge, as in Figma */
+  font-size: 13px;
+  font-weight: 600;
+  color: #3e2a99;
+}
+
+.home3-help__current {
+  align-self: flex-end;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5b5577;
+}
+
+.home3-help__saved {
+  margin-top: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3e2a99;
+}
+
+/* Monthly goal */
+.home3-goal {
+  margin-top: 24px;
+  padding: 15px; /* 16px incl. border */
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.home3-goal:hover {
+  border-color: #b9a9f6;
+}
+
+.home3-goal:active {
+  transform: scale(0.99);
+}
+
+.home3-goal__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.home3-goal__title {
+  color: var(--color-text-strongest);
+}
+
+.home3-goal__pct {
+  color: var(--color-primary);
+}
+
+.home3-goal__based {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #5b5577;
+}
+
+.home3-goal__amount {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.home3-goal__track {
+  margin-top: 12px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-nav-active);
+  overflow: hidden;
+}
+
+.home3-goal__bar {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--color-primary);
+}
+
+/* Lender allowance */
+.home3-allowance {
+  margin-top: 24px;
+  min-height: 74px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--color-header);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.home3-allowance__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #b3abf5;
+}
+
+.home3-allowance__meta {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-bg);
+}
+
+.home3-allowance__meta img {
+  margin: 0 12px 0 8px;
+}
